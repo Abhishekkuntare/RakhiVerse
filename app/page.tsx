@@ -74,7 +74,11 @@ export default function Page() {
   const filtered = useMemo(() => filter === 'all' ? memories : memories.filter(m => m.type === filter), [filter]); const carouselMemories = memories.slice(-8); const [carouselIndex, setCarouselIndex] = useState(0); const carouselMemory = carouselMemories[carouselIndex]; const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); const charge = ['stealing the last bite', 'starting fights for entertainment', 'asking for a gift hamper', 'being too cute to prosecute'][courtStep]
   const games = [['Who knows whom better?', 'Who starts the fights?'], ['Guess the memory', 'Was this day loud, funny, or both?'], ['Who said it?', '“Why don’t you ever listen to me?”'], ['Truth or dare', 'Truth: who is secretly the softie?']]
   const roastLines = ['100% drama, 0% battery, somehow still my favourite person.', 'Officially annoying. Unofficially irreplaceable.', 'You bring chaos to every room and somehow make it warmer.']; const shayaris = ['रिश्ता हमारा थोड़ा अजीब सा है, कभी प्यार, कभी लड़ाई बेहिसाब सा है, दुनिया चाहे कुछ भी कहे, तू मेरी बहन है — यही सबसे खूबसूरत जवाब सा है।', 'तेरी खुशी में मेरी खुशी छुपी है, तेरी हँसी में मेरी दुनिया बसी है, राखी का धागा तो बस एक बहाना है, असली रिश्ता तो दिल से निभाना है।', 'बचपन की वो नोकझोंक याद रहेगी, वक्त चाहे कितना भी बदल जाए, मेरी बहन, तेरी मुस्कान हमेशा याद रहेगी।']; const openLetters = ['Open when you are sad: I am only one call away, and I will always choose your side.', 'Open when you miss childhood: remember the fights, the snacks, and how we always found our way back.', 'Open when you achieve something: I am ridiculously proud of you. Celebrate loudly.']; const matchCards = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5)
-  const finaleRef = useRef<HTMLAudioElement>(null); const puzzleImages = ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%F0%9F%98%8D-YvudOaL9nxbriWvWFMWMPwimiwD7kZ.jpeg', 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/download-AMBTpZMUIvWrPDyXskKyB1gnLHgYZ0.jpeg', 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Love%20is%20More%20Important%20Than%20Pride-ufyyql8E77N7eh4mcDx73yWIkQemGC.jpeg']; const puzzleTitles = ['Piece by piece — our memories', 'Another memory, another piece', 'Some things are meant to be put together']; const puzzleCaptions = ['our favourite sibling selfie', 'rakhi day, wrapped in love', 'love is more important than pride']; const puzzlePieces = Array.from({ length: 6 }, (_, i) => i); const puzzleComplete = puzzle.length === 6 && puzzlePieces.every(slot => puzzle[slot] !== undefined); const placePuzzlePiece = (piece: number, slot?: number) => { const target = slot ?? puzzle.findIndex(piece => piece === undefined); if (target < 0 || puzzle[target] !== undefined) return; const next = [...puzzle]; next[target] = piece; setPuzzle(next); if (next.length === 6 && puzzlePieces.every(slot => next[slot] !== undefined)) { if (puzzleRound === 2) { setTimeout(() => setForever(true), 650) } else { setTimeout(() => { setPuzzle([]); setPuzzleRound(round => round + 1); setPuzzleOrder([0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5)) }, 900) } } }; const resetPuzzle = () => { setPuzzle([]); setPuzzleRound(0); setPuzzleOrder([0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5)) }
+  const finaleRef = useRef<HTMLAudioElement>(null); const puzzleImages = ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%F0%9F%98%8D-YvudOaL9nxbriWvWFMWMPwimiwD7kZ.jpeg', 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/download-AMBTpZMUIvWrPDyXskKyB1gnLHgYZ0.jpeg', 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Love%20is%20More%20Important%20Than%20Pride-ufyyql8E77N7eh4mcDx73yWIkQemGC.jpeg']; const puzzleTitles = ['Piece by piece — our memories', 'Another memory, another piece', 'Some things are meant to be put together']; const puzzleCaptions = ['our favourite sibling selfie', 'rakhi day, wrapped in love', 'love is more important than pride']; const puzzlePieces = Array.from({ length: 6 }, (_, i) => i);
+  
+  const puzzleComplete = puzzle.length === 6 && puzzlePieces.every(slot => puzzle[slot] !== undefined); const placePuzzlePiece = (piece: number, slot?: number) => {
+    const target = slot ?? puzzle.findIndex(piece => piece === undefined); if (target < 0 || puzzle[target] !== undefined) return; const next = [...puzzle]; next[target] = piece; setPuzzle(next); if (next.length === 6 && puzzlePieces.every(slot => next[slot] !== undefined)) { if (puzzleRound === 2) {  } else { setTimeout(() => { setPuzzle([]); setPuzzleRound(round => round + 1); setPuzzleOrder([0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5)) }, 900) } }
+  }; const resetPuzzle = () => { setPuzzle([]); setPuzzleRound(0); setPuzzleOrder([0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5)) }
   const volume = forever ? .32 : machine !== null ? .7 : secret ? .45 : .2
   useEffect(() => { if (forever) { setPlaying(false); const audioElement = finaleRef.current; if (audioElement) { audioElement.currentTime = 0; audioElement.volume = .85; audioElement.play().catch(() => { }) } } else finaleRef.current?.pause() }, [forever])
   useEffect(() => { if (!musicMode) return; const timer = window.setInterval(() => setCarouselIndex(index => (index + 1) % carouselMemories.length), 3200); return () => window.clearInterval(timer) }, [musicMode, carouselMemories.length])
@@ -83,12 +87,177 @@ export default function Page() {
     {[2, 7, 12, 15, 4, 9, 1].map((n, i) => <button key={i} className={`hidden-heart heart-${i} ${hearts.includes(i) ? 'found' : ''}`} aria-label={`Find hidden rakhi ${i + 1}`} onClick={() => setHearts([...new Set([...hearts, i])])}><Heart size={16} fill="currentColor" /></button>)}
     <section className="hero chapter" id="top"><div className="hero-copy"><p className="eyebrow">a little internet time capsule</p><h1>For my favourite<br /><em>person to annoy.</em></h1><p className="hero-sub">A tiny scrapbook of loud laughs, secret snacks, and the kind of love that survives every “mummy ko bata dungi.”</p><button className="primary-button" onClick={() => { setPlaying(true); scrollTo('story') }}>open your surprise <ChevronDown size={17} /></button></div><div className="hero-art"><div className="sun-disc" /><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/download-DJWjpPqMSzcwZxh09IeE6piYgcJamP.jpeg" alt="Cartoon siblings celebrating Raksha Bandhan" /><span className="sticker">bhai-behen<br />forever</span></div></section>
     <section className="chapter story-section" id="story"><p className="chapter-kicker">chapter one · our story</p><h2>One bond,<br /><em>many eras.</em></h2><div className="timeline">{[['childhood', 'small people, big drama'], ['first memories', 'snacks tasted better together'], ['crazy fights', 'court proceedings ongoing'], ['growing up', 'same jokes, taller humans'], ['today', 'still each other’s emergency contact'], ['forever', 'the permanent team']].map((x, i) => <article className="timeline-step" key={x[0]}><span className="timeline-dot">{i + 1}</span><p className="tiny-label">{x[0]}</p><h3>{x[1]}</h3><span>open memory →</span></article>)}</div></section>
-    <section className="chapter puzzle-section" id="puzzle"><p className="chapter-kicker">bonus level · memory {puzzleRound + 1} of 3</p><h2>{puzzleTitles[puzzleRound]}<br /><em>{puzzleComplete ? 'Memory complete.' : puzzle.length === 0 ? 'Put us back together.' : 'Every little piece belongs somewhere.'}</em></h2><p className="section-intro">{puzzleCaptions[puzzleRound]}.Tap the pieces in order, or drag & drop each piece into its place. Complete this memory to unlock the next one. ❤️</p><div className="puzzle-status"><span>pieces: {puzzle.filter(piece => piece !== undefined).length} / 6</span><span className="puzzle-ring" style={{ '--progress': `${puzzle.length / 6 * 360}deg` } as React.CSSProperties}>{Math.round(puzzle.length / 6 * 100)}%</span><button className="secondary-button" onClick={resetPuzzle}><RotateCcw size={13} /> start over</button></div><div className="puzzle-board"><div className="puzzle-image">{puzzlePieces.map(slot => { const piece = puzzle[slot]; return <div key={slot} className={`puzzle-slot ${piece !== undefined ? 'filled' : ''}`} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); const dragged = Number(event.dataTransfer.getData('text/plain')); placePuzzlePiece(dragged, slot) }} style={{ backgroundImage: piece !== undefined ? `url(${puzzleImages[puzzleRound]})` : undefined, backgroundPosition: piece !== undefined ? `${piece % 3 * 50}% ${Math.floor(piece / 3) * 100}%` : undefined }}>{piece === undefined && <span>{slot + 1}</span>}</div> })}</div><div className="puzzle-pieces">{puzzleOrder.map(i => <button key={i} draggable={!puzzle.includes(i)} onDragStart={event => event.dataTransfer.setData('text/plain', String(i))} className={puzzle.includes(i) ? 'placed' : ''} disabled={puzzle.includes(i)} onClick={() => placePuzzlePiece(i)} aria-label={`Place puzzle piece ${i + 1}`}>{puzzle.includes(i) ? 'placed' : `piece ${i + 1}`}</button>)}</div></div>{puzzleComplete && <div className="puzzle-complete"><Sparkles size={18} /><p>{puzzleRound < 2 ? 'Next memory loading…' : 'All three memories are yours.'}</p></div>}<button className="room-back-button puzzle-back" onClick={() => scrollTo('story')}><ChevronLeft size={15} /> back to memories</button></section><section className="chapter bedroom-section" id="bedroom"><div className="room-header"><div><p className="chapter-kicker">bonus level · childhood bedroom</p><h2>The room where<br /><em>it all happened.</em></h2></div><button className="room-back-button" onClick={() => scrollTo('story')}><ChevronLeft size={15} /> back to memories</button></div><p className="section-intro">Tap the objects. They have been holding sibling secrets for years.</p><div className="bedroom-scene"><button aria-label="Open pillow fort secret" className="room-object pillow" onClick={() => setBedroom(true)}>pillow fort</button><button aria-label="Turn diary page" className="room-object diary-object" onClick={() => setDiaryPage((diaryPage + 1) % 6)}>old diary</button><button aria-label={playing ? 'Pause music player' : 'Play music player'} className="room-object music-object" onClick={() => setPlaying(!playing)}>music player</button><button aria-label="Open gift box" className="room-object gift-object" onClick={() => setGiftOpen(!giftOpen)}>gift box</button></div>{bedroom && <div className="scene-popover"><strong>pillow fort secret</strong><span>Every “I am not hungry” was actually a snack negotiation.</span><button className="secondary-button" onClick={() => setBedroom(false)}>close secret</button></div>}<div className="gift-reveal"><button className="gift-box" onClick={() => setGiftOpen(!giftOpen)} aria-expanded={giftOpen}><span className={giftOpen ? 'gift-lid open' : ''}>gift</span><span className="gift-ribbon" /></button>{giftOpen && <div className="gift-message"><Sparkles size={18} /><strong>You found the emergency sibling kit.</strong><span>one hug, two snacks, unlimited backup.</span></div>}</div></section>
+    <section className="chapter puzzle-section" id="puzzle">
+
+      <p className="chapter-kicker">
+        bonus level · memory {puzzleRound + 1} of 3
+      </p>
+
+      <h2>
+        {puzzleTitles[puzzleRound]}
+        <br />
+        <em>
+          {puzzleComplete
+            ? 'Memory complete.'
+            : puzzle.length === 0
+              ? 'Put us back together.'
+              : 'Every little piece belongs somewhere.'}
+        </em>
+      </h2>
+
+      <p className="section-intro">
+        {puzzleCaptions[puzzleRound]}. Tap the pieces in order, or drag & drop
+        each piece into its place. Complete this memory to unlock the next one. ❤️
+      </p>
+
+      <div className="puzzle-status">
+
+        <span>
+          pieces: {puzzle.filter(piece => piece !== undefined).length} / 6
+        </span>
+
+        <span
+          className="puzzle-ring"
+          style={
+            {
+              '--progress': `${puzzle.length / 6 * 360}deg`,
+            } as React.CSSProperties
+          }
+        >
+          {Math.round((puzzle.length / 6) * 100)}%
+        </span>
+
+        <button
+          className="secondary-button"
+          onClick={resetPuzzle}
+          type="button"
+        >
+          <RotateCcw size={13} />
+          start over
+        </button>
+
+      </div>
+
+      <div className="puzzle-board">
+
+        <div className="puzzle-image">
+
+          {puzzlePieces.map((slot) => {
+
+            const piece = puzzle[slot]
+
+            return (
+              <div
+                key={slot}
+                className={`puzzle-slot ${piece !== undefined ? 'filled' : ''
+                  }`}
+                onDragOver={(event) => {
+                  event.preventDefault()
+                }}
+                onDrop={(event) => {
+
+                  event.preventDefault()
+
+                  const dragged = Number(
+                    event.dataTransfer.getData('text/plain')
+                  )
+
+                  if (!Number.isNaN(dragged)) {
+                    placePuzzlePiece(dragged, slot)
+                  }
+
+                }}
+                style={{
+                  backgroundImage:
+                    piece !== undefined
+                      ? `url(${puzzleImages[puzzleRound]})`
+                      : undefined,
+
+                  backgroundPosition:
+                    piece !== undefined
+                      ? `${piece % 3 * 50}% ${Math.floor(piece / 3) * 100
+                      }%`
+                      : undefined,
+                }}
+              >
+                {piece === undefined && (
+                  <span>{slot + 1}</span>
+                )}
+              </div>
+            )
+
+          })}
+
+        </div>
+
+        <div className="puzzle-pieces">
+
+          {puzzleOrder.map((i) => (
+
+            <button
+              key={i}
+              draggable={!puzzle.includes(i)}
+              onDragStart={(event) => {
+                event.dataTransfer.setData(
+                  'text/plain',
+                  String(i)
+                )
+              }}
+              className={
+                puzzle.includes(i)
+                  ? 'placed'
+                  : ''
+              }
+              disabled={puzzle.includes(i)}
+              onClick={() => placePuzzlePiece(i)}
+              aria-label={`Place puzzle piece ${i + 1}`}
+              type="button"
+            >
+              {puzzle.includes(i)
+                ? 'placed'
+                : `piece ${i + 1}`}
+            </button>
+
+          ))}
+
+        </div>
+
+      </div>
+
+      {puzzleComplete && (
+        <div className="puzzle-complete">
+
+          <Sparkles size={18} />
+
+          <div>
+            <strong>Memory complete! ❤️</strong>
+
+            <p>
+              {puzzleRound < 2
+                ? 'Beautiful! You put this memory back together.'
+                : 'You found all three memories. Every piece belongs to the story.'}
+            </p>
+          </div>
+
+        </div>
+      )}
+
+      <button
+        className="room-back-button puzzle-back"
+        onClick={() => scrollTo('story')}
+        type="button"
+      >
+        <ChevronLeft size={15} />
+        back to memories
+      </button>
+
+    </section>
+    <section className="chapter bedroom-section" id="bedroom"><div className="room-header"><div><p className="chapter-kicker">bonus level · childhood bedroom</p><h2>The room where<br /><em>it all happened.</em></h2></div><button className="room-back-button" onClick={() => scrollTo('story')}><ChevronLeft size={15} /> back to memories</button></div><p className="section-intro">Tap the objects. They have been holding sibling secrets for years.</p><div className="bedroom-scene"><button aria-label="Open pillow fort secret" className="room-object pillow" onClick={() => setBedroom(true)}>pillow fort</button><button aria-label="Turn diary page" className="room-object diary-object" onClick={() => setDiaryPage((diaryPage + 1) % 6)}>old diary</button><button aria-label={playing ? 'Pause music player' : 'Play music player'} className="room-object music-object" onClick={() => setPlaying(!playing)}>music player</button><button aria-label="Open gift box" className="room-object gift-object" onClick={() => setGiftOpen(!giftOpen)}>gift box</button></div>{bedroom && <div className="scene-popover"><strong>pillow fort secret</strong><span>Every “I am not hungry” was actually a snack negotiation.</span><button className="secondary-button" onClick={() => setBedroom(false)}>close secret</button></div>}<div className="gift-reveal"><button className="gift-box" onClick={() => setGiftOpen(!giftOpen)} aria-expanded={giftOpen}><span className={giftOpen ? 'gift-lid open' : ''}>gift</span><span className="gift-ribbon" /></button>{giftOpen && <div className="gift-message"><Sparkles size={18} /><strong>You found the emergency sibling kit.</strong><span>one hug, two snacks, unlimited backup.</span></div>}</div></section>
     <section className="chapter centered" id="chaos"><p className="chapter-kicker">chapter two · sibling olympics</p><h2>Tiny games,<br /><em>huge allegations.</em></h2><p className="section-intro">Four questions. No prizes. Except bragging rights and lifelong blackmail material.</p><div className="game-card"><div className="quiz-progress"><span>game {game + 1} of 4</span><span>{'●'.repeat(game + 1)}{'○'.repeat(3 - game)}</span></div><h3>{games[game][0]}</h3><p>{games[game][1]}</p><div className="quiz-options">{['Obviously you', 'Obviously me', 'Both, be serious'].map(x => <button key={x} onClick={() => { if (game < 3) setGame(game + 1); else setGameDone(true) }}>{x}</button>)}</div>{gameDone && <p className="quiz-result">Congratulations! You officially know your annoying sibling too well.</p>}</div></section>
     <section className="chapter arcade-section" id="arcade"><p className="chapter-kicker">bonus level · sister arcade</p><h2>Play the memories,<br /><em>not just scroll them.</em></h2><div className="arcade-grid"><article className="arcade-card quiz-card"><span className="tiny-label">who knows brother better?</span><h3>Quiz duel</h3><p>Who is secretly the softie?</p><div className="choice-row"><button onClick={() => { setQuizScore(quizScore + 1); setGameDone(true) }}>Obviously me</button><button onClick={() => { setQuizScore(Math.max(0, quizScore)); setGameDone(true) }}>My brother</button></div>{gameDone && <strong>{quizScore ? 'Correct. Your confidence is evidence.' : 'Suspicious answer. The court is reviewing.'}</strong>}</article><article className="arcade-card guess-card"><span className="tiny-label">guess the memory</span><h3>Blurred evidence</h3><div className={`guess-image ${guessRevealed ? 'revealed' : ''}`}><img src={memories[2].src} alt="Mystery sibling memory" /></div><button className="secondary-button" onClick={() => setGuessRevealed(!guessRevealed)}>{guessRevealed ? 'Hide it again' : 'Reveal memory'}</button><p>{guessRevealed ? memories[2].caption : 'Was it loud, funny, or both?'}</p></article><article className="arcade-card match-card"><span className="tiny-label">sibling memory match</span><h3>Flip the memories</h3><div className="match-grid">{matchCards.map((value, index) => <button key={index} className={matchFlipped.includes(index) ? 'flipped' : ''} onClick={() => setMatchFlipped([...matchFlipped, index])}>{matchFlipped.includes(index) ? <img src={memories[value].src} alt="Matched memory" /> : '?'}</button>)}</div><small>{matchFlipped.length >= 6 ? 'Secret unlocked: you are my forever teammate.' : `${matchFlipped.length}/6 cards revealed`}</small></article><article className="arcade-card hearts-card"><span className="tiny-label">catch the hearts</span><h3>Catch 10 tiny reminders</h3><p>Every tap is something I should say more often.</p><button className="heart-catcher" onClick={() => setCaughtHearts(Math.min(10, caughtHearts + 1))}><Heart fill="currentColor" size={30} /></button><strong>{caughtHearts}/10 {caughtHearts >= 10 ? 'You are loved. Always.' : ''}</strong></article><article className="arcade-card roast-card"><span className="tiny-label">sibling roast generator</span><h3>Roast my Sibling </h3><button className="secondary-button" onClick={() => setRoast(roastLines[Math.floor(Math.random() * roastLines.length)])}>generate roast</button><p>{roast || 'Press the button for affectionate evidence.'}</p></article><article className="arcade-card envelopes-card"><span className="tiny-label">open when</span><h3>Three tiny letters</h3><div className="envelope-row">{['sad', 'missing childhood', 'needing me'].map((label, index) => <button key={label} onClick={() => setOpenWhen(index)}>{openWhen === index ? openLetters[index] : `Open when ${label}`}</button>)}</div></article><article className="arcade-card shayari-card"><span className="tiny-label">shayari roulette</span><h3>Mere dil se ek aur</h3><p lang="hi">{shayaris[shayari]}</p><button className="secondary-button" onClick={() => setShayari((shayari + 1) % shayaris.length)}>another shayari</button></article><article className="arcade-card room-card"><span className="tiny-label">childhood room</span><h3>Click a little world</h3><div className="room-mini"><button onClick={() => setRoomNote('The pillow fort was never just a fort. It was headquarters.')}>pillow</button><button onClick={() => setRoomNote('The diary says: keep laughing, even after the dramatic fights.')}>diary</button><button onClick={() => { setMusicMode(true); setPlaying(true); setRoomNote('Music memory mode is on. Watch the memories change.') }}>headphones</button></div><p>{roomNote || 'Pick an object to discover a secret.'}</p></article></div></section><section className="chapter scrapbook-section" id="memories"><div className="section-heading"><div><p className="chapter-kicker">chapter three · evidence folder</p><h2>Our greatest hits.</h2></div><p>Proof that the best memories are usually a little blurry, slightly loud, and never solo.</p></div><div className="filter-row">{['all', 'soft', 'chaos', 'funny'].map(item => <button className={filter === item ? 'active' : ''} key={item} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="memory-carousel" aria-label="Selected Raksha Bandhan memories"><div className="carousel-copy"><span className="tiny-label">featured memory carousel</span><h3>{carouselMemory.caption}</h3><p>{carouselMemory.detail}</p><small>{carouselMemory.year}</small></div><div className="carousel-frame"><img src={carouselMemory.src} alt={carouselMemory.caption} /><button className="carousel-arrow carousel-prev" onClick={() => setCarouselIndex((carouselIndex + carouselMemories.length - 1) % carouselMemories.length)} aria-label="Previous featured memory"><ChevronLeft size={18} /></button><button className="carousel-arrow carousel-next" onClick={() => setCarouselIndex((carouselIndex + 1) % carouselMemories.length)} aria-label="Next featured memory"><ChevronRight size={18} /></button></div><div className="carousel-dots">{carouselMemories.map((memory, index) => <button key={memory.src} className={index === carouselIndex ? 'active' : ''} onClick={() => setCarouselIndex(index)} aria-label={`Show featured memory ${index + 1}`} />)}</div></div><div className="memory-grid">{filtered.map((memory) => { const index = memories.indexOf(memory); return <button className={`memory-card tilt-${index % 3}`} key={memory.src} onClick={() => setSelected(index)}><img src={memory.src} alt={memory.caption} loading="lazy" /><span>{memory.caption}</span><small>{memory.year}</small></button> })}</div><div className="audio-note"><FileText size={16} /><span>There is also a voice note in the top-right player. Tap play when you need a sibling soundtrack.</span></div></section>
     <section className="chapter diary-section"><div className="diary-book"><p className="chapter-kicker">private diary · page {diaryPage + 1} of 6</p><h2>{['Dear diary,', 'The first fight', 'The secret snack', 'The emergency call', 'The growing-up bit', 'Always us'][diaryPage]}</h2><p>{['Today I realised that annoying you is basically my favourite hobby.', 'We fought over the remote and then shared the same blanket. Typical.', 'No one can know how many fries disappeared before dinner.', 'When the world feels loud, you are still the person I call first.', 'We got taller, busier, and somehow even more ridiculous.', 'If everything changes, this part never will: I am on your team.'][diaryPage]}</p><div className="diary-actions"><button onClick={() => setDiaryPage((diaryPage + 5) % 6)} aria-label="Previous diary page"><ChevronLeft size={17} /></button><button onClick={() => setDiaryPage((diaryPage + 1) % 6)} aria-label="Next diary page"><ChevronRight size={17} /></button></div></div></section>
     <section className="chapter constellation-section"><p className="chapter-kicker">the sibling constellation</p><h2>Seven stars.<br /><em>One orbit.</em></h2><p className="section-intro">Tap a star to open a memory from our little universe.</p><div className="constellation">{[0, 4, 8, 11, 13, 15, 2].map((memoryIndex, i) => <button key={i} className={`star star-${i}`} onClick={() => setConstellation(memoryIndex)} aria-label={`Open constellation memory ${i + 1}`}><Sparkles size={14} /></button>)}</div>{constellation !== null && <div className="constellation-note"><button onClick={() => setConstellation(null)} aria-label="Close constellation memory"><X size={16} /></button><img src={memories[constellation].src} alt={memories[constellation].caption} /><p>{memories[constellation].caption}</p></div>}</section>
-    <section className="chapter universe-section" id="universe"><p className="chapter-kicker">the family universe · new discoveries</p><h2>Everything we are,<br /><em>in one little universe.</em></h2><div className="universe-tabs">{['planets', 'time machine', 'tickets', 'chat', 'call'].map(tab => <button className={universeTab === tab ? 'active' : ''} key={tab} onClick={() => setUniverseTab(tab)}>{tab}</button>)}</div>{universeTab === 'planets' && <div className="universe-panel"><div className="planet-orbit"><button className="planet planet-brother" onClick={() => setBadge([...new Set([...badge, 'brother'])])}>brother</button><button className="planet planet-sister" onClick={() => setBadge([...new Set([...badge, 'sister'])])}>sister</button><div className="planet-core">family<br />always</div></div><p>Tap a planet to unlock a badge. {badge.length ? `Unlocked: ${badge.join(' + ')}.` : 'Your orbit is still loading.'}</p></div>}{universeTab === 'time machine' && <div className="universe-panel time-machine"><div className="time-photo"><img src={memories[timeEra % memories.length].src} alt={memories[timeEra % memories.length].caption} /></div><div><span className="tiny-label">{['little us', 'growing up', 'today'][timeEra % 3]}</span><h3>{memories[timeEra % memories.length].caption}</h3><p>{memories[timeEra % memories.length].detail}</p><button className="primary-button" onClick={() => setTimeEra((timeEra + 1) % memories.length)}>travel forward</button></div></div>}{universeTab === 'tickets' && <div className="universe-panel ticket-panel"><div className="ticket-strip">{memories.slice(0, 6).map((memory, index) => <button key={memory.src} className={ticket === index ? 'selected' : ''} onClick={() => setTicket(index)}><img src={memory.src} alt="Memory ticket" /><span>memory {index + 1}</span></button>)}</div><button className="primary-button" onClick={() => setSelected(ticket)}>open cinema ticket</button><p>One ticket. One memory. Unlimited replays.</p></div>}{universeTab === 'chat' && <div className="universe-panel chat-panel"><div className="chat-bubbles">{chat.map((line, index) => <p key={index} className={index % 2 ? 'incoming' : 'outgoing'}>{line}</p>)}</div><div className="chat-actions">{['I miss you', 'Send snacks', 'Love you, sis'].map(line => <button key={line} onClick={() => setChat([...chat, line])}>{line}</button>)}</div></div>}{universeTab === 'call' && <div className="universe-panel call-panel"><div className="call-avatar">sis</div><h3>{call ? 'Connected to your favourite chaos' : 'Incoming sibling call'}</h3><p>{call ? 'Talk for as long as you need.' : 'The decline button is suspiciously difficult to catch.'}</p><button className="primary-button" onClick={() => setCall(true)}>{call ? 'answering...' : 'answer call'}</button><button className="decline-call" onClick={() => setCall(false)}>decline</button></div>}<div className="universe-extras"><article><span className="tiny-label">memory puzzle</span><h3>Build the bond</h3><div className="puzzle-row">{[0, 1, 2].map(piece => <button key={piece} className={puzzle.includes(piece) ? 'placed' : ''} onClick={() => setPuzzle([...new Set([...puzzle, piece])])}>{puzzle.includes(piece) ? <img src={memories[piece].src} alt="Puzzle piece" /> : `piece ${piece + 1}`}</button>)}</div><p>{puzzle.length === 3 ? 'Puzzle complete. You fit together, obviously.' : 'Tap each piece to reveal the memory.'}</p></article><article><span className="tiny-label">virtual hug</span><h3>Send a hug</h3><button className={`hug-button ${hug ? 'hugged' : ''}`} onClick={() => setHug(!hug)}>{hug ? 'hug delivered' : 'press and hold the love'}</button><p>{hug ? 'You can keep this one forever.' : 'No awkward explanation needed.'}</p></article><article><span className="tiny-label">sister edition · magic 8</span><h3>Ask the universe</h3><button className="magic-ball" onClick={() => setWishText(['Yes, but bring snacks.', 'Absolutely. I already knew.', 'Ask again after the fight.'][Math.floor(Math.random() * 3)])}>8</button><p>{wishText || 'Tap the ball for a sister answer.'}</p></article></div><div className="universe-counters"><strong>∞</strong><span>fights</span><strong>∞</strong><span>laughs</span><strong>∞</strong><span>love</span></div></section><section className="chapter bond-tree-section" id="bond-tree"><p className="chapter-kicker">the tree of our bond</p><h2>Watch our bond<br /><em>grow into forever.</em></h2><p className="tree-intro">Explore the memories around the tree. Every discovery adds another piece of love.</p><div className={`bond-tree ${treeDiscoveries.length === memories.length ? 'fully-grown' : ''}`}><div className="tree-crown"><span className="tree-heart">♥</span><span className="tree-star">✦</span><span className="tree-flower flower-one">✿</span><span className="tree-flower flower-two">✿</span>{memories.map((memory, index) => <button key={memory.src} className={`hanging-memory memory-${index % 6}`} onClick={() => { setTreePhoto(index); setTreeDiscoveries([...new Set([...treeDiscoveries, index])]) }} aria-label={`Discover ${memory.caption}`}><img src={memory.src} alt={memory.caption} /></button>)}</div><div className="tree-trunk"><span>siblings</span></div><div className="tree-roots"><i /><i /><i /></div></div><div className="tree-progress"><span>{treeDiscoveries.length}/{memories.length} memories discovered</span><div><b style={{ width: `${Math.max(8, treeDiscoveries.length / memories.length * 100)}%` }} /></div></div>{treeDiscoveries.length === memories.length && <div className="tree-reveal"><Sparkles size={20} /><h3>Some bonds are made of memories.</h3><p>Ours is made of laughter, arguments, late-night talks, shared secrets, and all the moments that shaped us. Growing up with you has been one of my greatest blessings.</p><div className="heart-tree">♥<span>♥</span><span>♥</span><span>♥</span></div><button className="gift-box-button" onClick={() => { setTreeGift(true); setForever(true) }}><span>□</span>{treeGift ? 'opened — our forever gift' : 'open the final gift'}</button></div>}{treePhoto !== null && <div className="tree-photo-modal" role="dialog" aria-label="Tree memory preview" onClick={() => setTreePhoto(null)}><div onClick={event => event.stopPropagation()}><button className="modal-close" onClick={() => setTreePhoto(null)} aria-label="Close memory"><X size={16} /></button><img src={memories[treePhoto].src} alt={memories[treePhoto].caption} /><h3>{memories[treePhoto].caption}</h3><p>{memories[treePhoto].detail}</p></div></div>}</section><section className="chapter cinematic-section" id="cinematic"><p className="chapter-kicker">two little time capsules</p><h2>Open a memory<br /><em>from another tomorrow.</em></h2><div className="cinematic-choice"><button className={cinematicMode === 'letter' ? 'active' : ''} onClick={() => { setCinematicMode('letter'); setLetterStep(0) }}><FileText size={20} /><span>letter from the future</span></button><button className={cinematicMode === 'movie' ? 'active' : ''} onClick={() => { setCinematicMode('movie'); setMovieStep(0); setMoviePlaying(false) }}><Play size={20} /><span>our life · a mini movie</span></button></div>{cinematicMode === 'letter' && <div className={`future-letter letter-step-${letterStep}`}><div className="letter-sky"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>{letterStep === 0 && <div className="envelope-card"><div className="envelope-icon">✉</div><span className="tiny-label">sealed in 2046</span><h3>For my favourite sibling</h3><p>A little note from the future, where we are still laughing at the same jokes.</p><button className="primary-button" onClick={() => setLetterStep(1)}>open the envelope</button></div>}{letterStep === 1 && <div className="letter-paper"><span className="tiny-label">somewhere in the future</span><h3>Dear you,</h3><p>I hope you know that every ordinary day we shared became one of the extraordinary parts of my life.</p><p>We grew up. We changed. We argued about tiny things and still found our way back to each other.</p><p className="signature">Always your sibling,<br /><em>me, from forever</em></p><button className="primary-button" onClick={() => setLetterStep(2)}>turn the page</button></div>}{letterStep === 2 && <div className="letter-fade"><span className="tiny-label">the last line</span><h3>Some bonds do not need a time machine.</h3><p>They are already there, in every laugh, every fight, and every “come here.”</p><button className="primary-button" onClick={() => {  setCinematicMode(null) }}>reveal the gift</button></div>}</div>}{cinematicMode === 'movie' && <div className="mini-movie"><div className="movie-screen"><img src={memories[movieStep % memories.length].src} alt={memories[movieStep % memories.length].caption} /><div className="movie-caption"><span>{['scene one · little us', 'scene two · tiny chaos', 'scene three · the growing years', 'scene four · still us', 'scene five · forever'][movieStep % 5]}</span><h3>{memories[movieStep % memories.length].caption}</h3><p>{memories[movieStep % memories.length].detail}</p></div></div><div className="movie-controls"><button aria-label="Previous scene" onClick={() => setMovieStep(Math.max(0, movieStep - 1))}><ChevronLeft size={18} /></button><div><b>{movieStep + 1}</b><span> / {Math.min(5, memories.length)}</span></div><button aria-label={moviePlaying ? 'Pause movie' : 'Play movie'} onClick={() => setMoviePlaying(!moviePlaying)}>{moviePlaying ? <Pause size={18} /> : <Play size={18} />}</button><button aria-label="Next scene" onClick={() => setMovieStep(Math.min(4, movieStep + 1))}><ChevronRight size={18} /></button></div><div className="movie-progress"><b style={{ width: `${(movieStep + 1) * 20}%` }} /></div><p className="movie-ending">{movieStep === 4 ? 'to be continued — in every tomorrow' : 'A five-scene story, starring us.'}</p>{movieStep === 4 && <button className="primary-button">continue to the gift</button>}</div>}</section><section className="chapter pause-section centered"><p className="chapter-kicker">a quiet little pause</p><h2>Put the phone down<br /><em>for ten seconds.</em></h2><button className="primary-button" onClick={() => setPause(!pause)}>{pause ? 'okay, come back' : 'take the pause'}</button>{pause && <p className="pause-message">Breathe in. Breathe out. Now remember: somewhere in the world, your sibling is probably thinking about stealing your food.</p>}</section>
+    <section className="chapter universe-section" id="universe"><p className="chapter-kicker">the family universe · new discoveries</p><h2>Everything we are,<br /><em>in one little universe.</em></h2><div className="universe-tabs">{['planets', 'time machine', 'tickets', 'chat', 'call'].map(tab => <button className={universeTab === tab ? 'active' : ''} key={tab} onClick={() => setUniverseTab(tab)}>{tab}</button>)}</div>{universeTab === 'planets' && <div className="universe-panel"><div className="planet-orbit"><button className="planet planet-brother" onClick={() => setBadge([...new Set([...badge, 'brother'])])}>brother</button><button className="planet planet-sister" onClick={() => setBadge([...new Set([...badge, 'sister'])])}>sister</button><div className="planet-core">family<br />always</div></div><p>Tap a planet to unlock a badge. {badge.length ? `Unlocked: ${badge.join(' + ')}.` : 'Your orbit is still loading.'}</p></div>}{universeTab === 'time machine' && <div className="universe-panel time-machine"><div className="time-photo"><img src={memories[timeEra % memories.length].src} alt={memories[timeEra % memories.length].caption} /></div><div><span className="tiny-label">{['little us', 'growing up', 'today'][timeEra % 3]}</span><h3>{memories[timeEra % memories.length].caption}</h3><p>{memories[timeEra % memories.length].detail}</p><button className="primary-button" onClick={() => setTimeEra((timeEra + 1) % memories.length)}>travel forward</button></div></div>}{universeTab === 'tickets' && <div className="universe-panel ticket-panel"><div className="ticket-strip">{memories.slice(0, 6).map((memory, index) => <button key={memory.src} className={ticket === index ? 'selected' : ''} onClick={() => setTicket(index)}><img src={memory.src} alt="Memory ticket" /><span>memory {index + 1}</span></button>)}</div><button className="primary-button" onClick={() => setSelected(ticket)}>open cinema ticket</button><p>One ticket. One memory. Unlimited replays.</p></div>}{universeTab === 'chat' && <div className="universe-panel chat-panel"><div className="chat-bubbles">{chat.map((line, index) => <p key={index} className={index % 2 ? 'incoming' : 'outgoing'}>{line}</p>)}</div><div className="chat-actions">{['I miss you', 'Send snacks', 'Love you, sis'].map(line => <button key={line} onClick={() => setChat([...chat, line])}>{line}</button>)}</div></div>}{universeTab === 'call' && <div className="universe-panel call-panel"><div className="call-avatar">sis</div><h3>{call ? 'Connected to your favourite chaos' : 'Incoming sibling call'}</h3><p>{call ? 'Talk for as long as you need.' : 'The decline button is suspiciously difficult to catch.'}</p><button className="primary-button" onClick={() => setCall(true)}>{call ? 'answering...' : 'answer call'}</button><button className="decline-call" onClick={() => setCall(false)}>decline</button></div>}<div className="universe-extras"><article><span className="tiny-label">memory puzzle</span><h3>Build the bond</h3><div className="puzzle-row">{[0, 1, 2].map(piece => <button key={piece} className={puzzle.includes(piece) ? 'placed' : ''} onClick={() => setPuzzle([...new Set([...puzzle, piece])])}>{puzzle.includes(piece) ? <img src={memories[piece].src} alt="Puzzle piece" /> : `piece ${piece + 1}`}</button>)}</div><p>{puzzle.length === 3 ? 'Puzzle complete. You fit together, obviously.' : 'Tap each piece to reveal the memory.'}</p></article><article><span className="tiny-label">virtual hug</span><h3>Send a hug</h3><button className={`hug-button ${hug ? 'hugged' : ''}`} onClick={() => setHug(!hug)}>{hug ? 'hug delivered' : 'press and hold the love'}</button><p>{hug ? 'You can keep this one forever.' : 'No awkward explanation needed.'}</p></article><article><span className="tiny-label">sister edition · magic 8</span><h3>Ask the universe</h3><button className="magic-ball" onClick={() => setWishText(['Yes, but bring snacks.', 'Absolutely. I already knew.', 'Ask again after the fight.'][Math.floor(Math.random() * 3)])}>8</button><p>{wishText || 'Tap the ball for a sister answer.'}</p></article></div><div className="universe-counters"><strong>∞</strong><span>fights</span><strong>∞</strong><span>laughs</span><strong>∞</strong><span>love</span></div></section><section className="chapter bond-tree-section" id="bond-tree"><p className="chapter-kicker">the tree of our bond</p><h2>Watch our bond<br /><em>grow into forever.</em></h2><p className="tree-intro">Explore the memories around the tree. Every discovery adds another piece of love.</p><div className={`bond-tree ${treeDiscoveries.length === memories.length ? 'fully-grown' : ''}`}><div className="tree-crown"><span className="tree-heart">♥</span><span className="tree-star">✦</span><span className="tree-flower flower-one">✿</span><span className="tree-flower flower-two">✿</span>{memories.map((memory, index) => <button key={memory.src} className={`hanging-memory memory-${index % 6}`} onClick={() => { setTreePhoto(index); setTreeDiscoveries([...new Set([...treeDiscoveries, index])]) }} aria-label={`Discover ${memory.caption}`}><img src={memory.src} alt={memory.caption} /></button>)}</div><div className="tree-trunk"><span>siblings</span></div><div className="tree-roots"><i /><i /><i /></div></div><div className="tree-progress"><span>{treeDiscoveries.length}/{memories.length} memories discovered</span><div><b style={{ width: `${Math.max(8, treeDiscoveries.length / memories.length * 100)}%` }} /></div></div>{treeDiscoveries.length === memories.length && <div className="tree-reveal"><Sparkles size={20} /><h3>Some bonds are made of memories.</h3><p>Ours is made of laughter, arguments, late-night talks, shared secrets, and all the moments that shaped us. Growing up with you has been one of my greatest blessings.</p><div className="heart-tree">♥<span>♥</span><span>♥</span><span>♥</span></div><button className="gift-box-button" onClick={() => { setTreeGift(true); setForever(true) }}><span>□</span>{treeGift ? 'opened — our forever gift' : 'open the final gift'}</button></div>}{treePhoto !== null && <div className="tree-photo-modal" role="dialog" aria-label="Tree memory preview" onClick={() => setTreePhoto(null)}><div onClick={event => event.stopPropagation()}><button className="modal-close" onClick={() => setTreePhoto(null)} aria-label="Close memory"><X size={16} /></button><img src={memories[treePhoto].src} alt={memories[treePhoto].caption} /><h3>{memories[treePhoto].caption}</h3><p>{memories[treePhoto].detail}</p></div></div>}</section><section className="chapter cinematic-section" id="cinematic"><p className="chapter-kicker">two little time capsules</p><h2>Open a memory<br /><em>from another tomorrow.</em></h2><div className="cinematic-choice"><button className={cinematicMode === 'letter' ? 'active' : ''} onClick={() => { setCinematicMode('letter'); setLetterStep(0) }}><FileText size={20} /><span>letter from the future</span></button><button className={cinematicMode === 'movie' ? 'active' : ''} onClick={() => { setCinematicMode('movie'); setMovieStep(0); setMoviePlaying(false) }}><Play size={20} /><span>our life · a mini movie</span></button></div>{cinematicMode === 'letter' && <div className={`future-letter letter-step-${letterStep}`}><div className="letter-sky"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>{letterStep === 0 && <div className="envelope-card"><div className="envelope-icon">✉</div><span className="tiny-label">sealed in 2046</span><h3>For my favourite sibling</h3><p>A little note from the future, where we are still laughing at the same jokes.</p><button className="primary-button" onClick={() => setLetterStep(1)}>open the envelope</button></div>}{letterStep === 1 && <div className="letter-paper"><span className="tiny-label">somewhere in the future</span><h3>Dear you,</h3><p>I hope you know that every ordinary day we shared became one of the extraordinary parts of my life.</p><p>We grew up. We changed. We argued about tiny things and still found our way back to each other.</p><p className="signature">Always your sibling,<br /><em>me, from forever</em></p><button className="primary-button" onClick={() => setLetterStep(2)}>turn the page</button></div>}{letterStep === 2 && <div className="letter-fade"><span className="tiny-label">the last line</span><h3>Some bonds do not need a time machine.</h3><p>They are already there, in every laugh, every fight, and every “come here.”</p><button className="primary-button" onClick={() => { setCinematicMode(null) }}>reveal the gift</button></div>}</div>}{cinematicMode === 'movie' && <div className="mini-movie"><div className="movie-screen"><img src={memories[movieStep % memories.length].src} alt={memories[movieStep % memories.length].caption} /><div className="movie-caption"><span>{['scene one · little us', 'scene two · tiny chaos', 'scene three · the growing years', 'scene four · still us', 'scene five · forever'][movieStep % 5]}</span><h3>{memories[movieStep % memories.length].caption}</h3><p>{memories[movieStep % memories.length].detail}</p></div></div><div className="movie-controls"><button aria-label="Previous scene" onClick={() => setMovieStep(Math.max(0, movieStep - 1))}><ChevronLeft size={18} /></button><div><b>{movieStep + 1}</b><span> / {Math.min(5, memories.length)}</span></div><button aria-label={moviePlaying ? 'Pause movie' : 'Play movie'} onClick={() => setMoviePlaying(!moviePlaying)}>{moviePlaying ? <Pause size={18} /> : <Play size={18} />}</button><button aria-label="Next scene" onClick={() => setMovieStep(Math.min(4, movieStep + 1))}><ChevronRight size={18} /></button></div><div className="movie-progress"><b style={{ width: `${(movieStep + 1) * 20}%` }} /></div><p className="movie-ending">{movieStep === 4 ? 'to be continued — in every tomorrow' : 'A five-scene story, starring us.'}</p>{movieStep === 4 && <button className="primary-button">continue to the gift</button>}</div>}</section><section className="chapter pause-section centered"><p className="chapter-kicker">a quiet little pause</p><h2>Put the phone down<br /><em>for ten seconds.</em></h2><button className="primary-button" onClick={() => setPause(!pause)}>{pause ? 'okay, come back' : 'take the pause'}</button>{pause && <p className="pause-message">Breathe in. Breathe out. Now remember: somewhere in the world, your sibling is probably thinking about stealing your food.</p>}</section>
     <section className="chapter treasure-section centered"><p className="chapter-kicker">secret treasure hunt</p><h2>Find the hidden<br /><em>seven hearts.</em></h2><p className="section-intro">They are hiding around this page. Each one unlocks a word.</p><div className="treasure-progress">{hearts.length}/7 found <span>{hearts.map((_, i) => <b key={i}>{['YOU', 'ARE', 'MY', 'FOREVER', 'LITTLE', 'SISTER', '♥'][i]}</b>)}</span></div>{hearts.length === 7 && <div className="secret-message"><Sparkles /><h3>You unlocked the secret message.</h3><p>Whatever the distance, you are my forever little sister.</p></div>}</section>
     <section className="chapter split-section"><div className="letter-paper"><p className="chapter-kicker">chapter four · classified</p><h2>Things I will<br /><em>never say aloud.</em></h2><p>Thank you for being my emergency contact, unpaid therapist, favourite rival, and the only person who knows exactly how weird this family is.</p><p>Life with you is my favourite kind of noise. I hope you always know: no matter how far, how busy, or how dramatic — you have me.</p><button className="text-button" onClick={() => setSecret(!secret)}>{secret ? 'you found it' : 'tap for the hidden line'} <Heart size={15} fill="currentColor" /></button>{secret && <p className="hidden-line">I love you more than the last piece of cake. Almost.</p>}</div><div className="rules-card"><span className="tiny-label">official sibling rules</span><h3>Rule no. 01</h3><p>We can fight each other all day.</p><hr /><h3>Rule no. 02</h3><p>But if anyone else tries it, they answer to both of us.</p><div className="rule-seal">approved<br />by us</div></div></section>
     <section className="chapter roast-section"><p className="chapter-kicker">sibling roast menu</p><h2>Love, served<br /><em>with extra spice.</em></h2><div className="roast-grid">{['You are 10% chaos and 90% “mummy said yes.”', 'Your gift wishlist has its own postal code.', 'You borrow my things and return them emotionally changed.', 'You are impossible to explain and easy to love.'].map((roast, i) => <article key={i}><span>roast no. 0{i + 1}</span><p>{roast}</p></article>)}</div></section>
@@ -251,105 +420,105 @@ export default function Page() {
     </section>
     <section className="chapter memory-counter centered"><p className="chapter-kicker">the official count</p><h2>Our little<br /><em>universe.</em></h2><div className="counter-grid">{[['∞', 'memories'], ['1', 'sister'], ['1', 'brother'], ['∞', 'fights'], ['∞', 'laughs'], ['∞', 'love']].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}</div></section>
 
-<section className="centered sister-final-section">
+    <section className="centered sister-final-section">
 
-  <div className="sister-stars">
-    ✦　·　✧　·　✦
-  </div>
-
-  <p>People grow up.</p>
-  <p>Places change.</p>
-  <p>Life moves on.</p>
-
-  <div className="sister-divider">
-    <span></span>
-    <Heart size={14} fill="currentColor" />
-    <span></span>
-  </div>
-
-  <h2>
-    But some bonds stay.
-  </h2>
-
-  <h3>
-    Forever my sister.
-  </h3>
-
-  <p className="sister-hint">
-    I have one last thing to say...
-  </p>
-
-  <button
-    className="primary-button sister-last-button"
-    onClick={() => setPagalReveal(true)}
-    type="button"
-  >
-    <Heart size={15} fill="currentColor" />
-    one last thing
-  </button>
-
-  {pagalReveal && (
-    <div className="pagal-reveal">
-
-      <div className="pagal-emoji">
-        🤣😂
+      <div className="sister-stars">
+        ✦　·　✧　·　✦
       </div>
 
-      <h4>
-        You are pagal!
-      </h4>
+      <p>People grow up.</p>
+      <p>Places change.</p>
+      <p>Life moves on.</p>
 
-      <p>
-        But unfortunately...
-        <br />
-        <span>
-          you're my favourite pagal. ❤️
-        </span>
+      <div className="sister-divider">
+        <span></span>
+        <Heart size={14} fill="currentColor" />
+        <span></span>
+      </div>
+
+      <h2>
+        But some bonds stay.
+      </h2>
+
+      <h3>
+        Forever my sister.
+      </h3>
+
+      <p className="sister-hint">
+        I have one last thing to say...
       </p>
 
-      <div className="pagal-sparkles">
-        ✦　♡　✧　♡　✦
-      </div>
+      <button
+        className="primary-button sister-last-button"
+        onClick={() => setPagalReveal(true)}
+        type="button"
+      >
+        <Heart size={15} fill="currentColor" />
+        one last thing
+      </button>
 
-    </div>
-  )}
+      {pagalReveal && (
+        <div className="pagal-reveal">
 
-</section>
+          <div className="pagal-emoji">
+            🤣😂
+          </div>
+
+          <h4>
+            You are pagal!
+          </h4>
+
+          <p>
+            But unfortunately...
+            <br />
+            <span>
+              you're my favourite pagal. ❤️
+            </span>
+          </p>
+
+          <div className="pagal-sparkles">
+            ✦　♡　✧　♡　✦
+          </div>
+
+        </div>
+      )}
+
+    </section>
 
     <section className="chapter reply-section centered"><p className="chapter-kicker">your turn now</p><h2>Okay, your<br /><em>turn.</em></h2><p className="section-intro">Choose your official response. No pressure, but I am watching.</p><div className="reply-grid">{['You are so annoying', 'I almost cried', 'Love you too', 'You are still stupid'].map(option => <button key={option} className={reply === option ? 'chosen' : ''} onClick={() => setReply(option)}>{option}</button>)}</div>{reply && <div className="reply-result">{reply === 'I almost cried' ? 'I knew it. Come here.' : reply === 'Love you too' ? 'Screenshotting this forever.' : reply === 'You are still stupid' ? 'And yet you stayed. That is love.' : 'Correct. I am your favourite annoyance.'}<button className="text-button" onClick={() => { setReply(''); scrollTo('top') }}>replay from the beginning <RotateCcw size={14} /></button></div>}</section>
     <section className="gift-gate chapter centered"><p className="chapter-kicker">the very last surprise</p><h2>One last<br /><em>gift.</em></h2><p className="section-intro">You made it all the way here. Now click the gift and let the celebration begin.</p><audio ref={finaleRef} src={finaleAudio} loop /> <button className="grand-gift" onClick={() => setForever(true)} aria-label="Open the final Raksha Bandhan gift"><span className="grand-gift-lid">open me</span><span className="grand-gift-body"><span className="grand-gift-ribbon" /></span></button><p className="gift-hint">tap the gift</p><button
-  className="ultimate-gift-button"
-  onClick={() => {
-    setUltimateOpen(true);
-    setVideoStarted(false);
-    setVideoFinished(false);
-  }}
-  type="button"
->
-  <span className="ultimate-gift-glow"></span>
+      className="ultimate-gift-button"
+      onClick={() => {
+        setUltimateOpen(true);
+        setVideoStarted(false);
+        setVideoFinished(false);
+      }}
+      type="button"
+    >
+      <span className="ultimate-gift-glow"></span>
 
-  <span className="ultimate-gift-icon">
-    <Play size={17} fill="currentColor" />
-  </span>
+      <span className="ultimate-gift-icon">
+        <Play size={17} fill="currentColor" />
+      </span>
 
-  <span className="ultimate-gift-content">
-    <span className="ultimate-gift-label">
-      one last surprise
-    </span>
+      <span className="ultimate-gift-content">
+        <span className="ultimate-gift-label">
+          one last surprise
+        </span>
 
-    <span className="ultimate-gift-title">
-      Ultimate Video Gift
-    </span>
-  </span>
+        <span className="ultimate-gift-title">
+          Ultimate Video Gift
+        </span>
+      </span>
 
-  <span className="ultimate-gift-arrow">
-    →
-  </span>
+      <span className="ultimate-gift-arrow">
+        →
+      </span>
 
-  <span className="ultimate-gift-sparkle sparkle-1">✦</span>
-  <span className="ultimate-gift-sparkle sparkle-2">✧</span>
-  <span className="ultimate-gift-sparkle sparkle-3">✦</span>
-</button></section>{(forever || ultimateOpen) && <div className="celebration" role="dialog" aria-modal="true" aria-label="Raksha Bandhan celebration"><button className="celebration-home" onClick={() => { setForever(false); setUltimateOpen(false); setVideoStarted(false); setVideoFinished(false); setPlaying(false); scrollTo('top') }} aria-label="Return home"><RotateCcw size={15} /> return home</button>{ultimateOpen && <section className={`ultimate-video funny-theme ${videoStarted ? 'video-playing' : ''}`} aria-label="Ultimate final gift"><span className="comic-badge">WARNING: sibling nonsense</span><p className="chapter-kicker">the very ultimate gift</p>{!videoStarted && !videoFinished && <><h2>Wait…<br /><em>one last plot twist.</em></h2><p>After years of fights, stolen snacks, and dramatic eye rolls…<br /><strong>your brother presents: peak sibling comedy.</strong></p></>}{!videoStarted && !videoFinished && <button className="primary-button video-launch-button" onClick={() => { const video = document.querySelector('.ultimate-video video') as HTMLVideoElement | null; video?.play() }}><Play size={16} fill="currentColor" /> play my final gift</button>}<div className="video-frame"><video src={ultimateVideo} controls playsInline preload="metadata" poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%F0%9F%98%8D-YvudOaL9nxbriWvWFMWMPwimiwD7kZ.jpeg" onPlay={() => { setVideoStarted(true); setPlaying(false) }} onEnded={() => setVideoFinished(true)} aria-label="A funny Raksha Bandhan message from your brother" /></div>{videoFinished && <div className="video-finished"><h3>Thank you for watching.</h3><p>And if you ever forget how much you mean to me… come back here.</p><p>This little world will always be waiting for you.</p><strong>Happy Raksha Bandhan, Sis.</strong><button className="secondary-button" onClick={() => { setVideoFinished(false); setVideoStarted(false) }}>replay final gift</button><button className="text-button" onClick={() => { setUltimateOpen(false); setVideoFinished(false); setVideoStarted(false) }}>back to one last gift</button></div>}</section>}<div className="celebration-sky"><span className="balloon b1" /><span className="balloon b2" /><span className="balloon b3" /><span className="balloon b4" /><span className="confetti c1" /><span className="confetti c2" /><span className="confetti c3" /><span className="confetti c4" /><span className="confetti c5" /><span className="burst burst-one" /><span className="burst burst-two" /><span className="flower-shower f1">✦</span><span className="flower-shower f2">✿</span><span className="flower-shower f3">✦</span><span className="flower-shower f4">✿</span></div><div className="floating-memory-universe">{memories.map((memory, i) => <img key={memory.src} className={`float-photo float-photo-${i % 8}`} src={memory.src} alt="" aria-hidden="true" loading="lazy" />)}</div><div className="celebration-lyrics"><span>Jivan ke dukho se</span><span>Yun darate nahi hai</span><span>Ek hazaron mein</span><span>Sari umar hame sang rehna hai</span></div><div className="celebration-content"><div className="celebration-diyas">•　·　•</div><p className="celebration-kicker">with all my love</p><h2>HAPPY<br /><em>RAKSHA BANDHAN</em></h2><h3>To You</h3><p>You are my favourite person to fight with 😊, laugh with, and love forever ❤️. No distance, no drama, no silly fight can change that.🥰 </p><div className="celebration-heart"><Heart size={30} fill="currentColor" /></div><span className="celebration-sign">— your forever annoying...</span><div className="celebration-actions"><button className="celebration-back" onClick={() => { setForever(false); scrollTo('memories') }}>back to memories</button></div></div></div>}
+      <span className="ultimate-gift-sparkle sparkle-1">✦</span>
+      <span className="ultimate-gift-sparkle sparkle-2">✧</span>
+      <span className="ultimate-gift-sparkle sparkle-3">✦</span>
+    </button></section>{(forever || ultimateOpen) && <div className="celebration" role="dialog" aria-modal="true" aria-label="Raksha Bandhan celebration"><button className="celebration-home" onClick={() => { setUltimateOpen(false); setVideoStarted(false); setVideoFinished(false);   setPlaying(false); scrollTo('top') }} aria-label="Return home"><RotateCcw size={15} /> return home</button>{ultimateOpen && <section className={`ultimate-video funny-theme ${videoStarted ? 'video-playing' : ''}`} aria-label="Ultimate final gift"><span className="comic-badge">WARNING: sibling nonsense</span><p className="chapter-kicker">the very ultimate gift</p>{!videoStarted && !videoFinished && <><h2>Wait…<br /><em>one last plot twist.</em></h2><p>After years of fights, stolen snacks, and dramatic eye rolls…<br /><strong>your brother presents: peak sibling comedy.</strong></p></>}{!videoStarted && !videoFinished && <button className="primary-button video-launch-button" onClick={() => { const video = document.querySelector('.ultimate-video video') as HTMLVideoElement | null; video?.play() }}><Play size={16} fill="currentColor" /> play my final gift</button>}<div className="video-frame"><video src={ultimateVideo} controls playsInline preload="metadata" poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%F0%9F%98%8D-YvudOaL9nxbriWvWFMWMPwimiwD7kZ.jpeg" onPlay={() => { setVideoStarted(true); setPlaying(false) }} onEnded={() => setVideoFinished(true)} aria-label="A funny Raksha Bandhan message from your brother" /></div>{videoFinished && <div className="video-finished"><h3>Thank you for watching.</h3><p>And if you ever forget how much you mean to me… come back here.</p><p>This little world will always be waiting for you.</p><strong>Happy Raksha Bandhan, Sis.</strong><button className="secondary-button" onClick={() => { setVideoFinished(false); setVideoStarted(false) }}>replay final gift</button><button className="text-button" onClick={() => { setUltimateOpen(false); setVideoFinished(false); setVideoStarted(false) }}>back to one last gift</button></div>}</section>}<div className="celebration-sky"><span className="balloon b1" /><span className="balloon b2" /><span className="balloon b3" /><span className="balloon b4" /><span className="confetti c1" /><span className="confetti c2" /><span className="confetti c3" /><span className="confetti c4" /><span className="confetti c5" /><span className="burst burst-one" /><span className="burst burst-two" /><span className="flower-shower f1">✦</span><span className="flower-shower f2">✿</span><span className="flower-shower f3">✦</span><span className="flower-shower f4">✿</span></div><div className="floating-memory-universe">{memories.map((memory, i) => <img key={memory.src} className={`float-photo float-photo-${i % 8}`} src={memory.src} alt="" aria-hidden="true" loading="lazy" />)}</div><div className="celebration-lyrics"><span>Jivan ke dukho se</span><span>Yun darate nahi hai</span><span>Ek hazaron mein</span><span>Sari umar hame sang rehna hai</span></div><div className="celebration-content"><div className="celebration-diyas">•　·　•</div><p className="celebration-kicker">with all my love</p><h2>HAPPY<br /><em>RAKSHA BANDHAN</em></h2><h3>To You</h3><p>You are my favourite person to fight with 😊, laugh with, and love forever ❤️. No distance, no drama, no silly fight can change that.🥰 </p><div className="celebration-heart"><Heart size={30} fill="currentColor" /></div><span className="celebration-sign">— your forever annoying...</span><div className="celebration-actions"><button className="celebration-back" onClick={() => { scrollTo('memories') }}>back to memories</button></div></div></div>}
     <footer><span>made with too much love ❤️ & one shared brain cell</span><button onClick={() => scrollTo('top')} aria-label="Back to top"><RotateCcw size={15} /></button></footer>
     {selected !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Memory scene"><button className="close-lightbox" onClick={() => setSelected(null)} aria-label="Close image"><X /></button><button className="lightbox-arrow left" onClick={() => setSelected((selected - 1 + memories.length) % memories.length)} aria-label="Previous image"><ChevronLeft /></button><div className="memory-scene"><img src={memories[selected].src} alt={memories[selected].caption} /><p className="tiny-label">{memories[selected].year}</p><h3>{memories[selected].caption}</h3><p>{memories[selected].detail}</p><span className="scene-spark">♥</span></div><button className="lightbox-arrow right" onClick={() => setSelected((selected + 1) % memories.length)} aria-label="Next image"><ChevronRight /></button></div>}
   </main>
