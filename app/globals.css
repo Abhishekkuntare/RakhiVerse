@@ -3055,3 +3055,11 @@
     padding: 27px 20px;
   }
 }
+
+footer small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  opacity: 0.65;
+  letter-spacing: 0.3px;
+}
